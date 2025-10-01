@@ -1,0 +1,6 @@
+[submodule "libs/pawn-natives"]
+	path = libs/pawn-natives
+	url = git@github.com:openmultiplayer/pawn-natives.git
+[submodule "libs/sdk"]
+	path = libs/sdk
+	url = https://github.com/openmultiplayer/open.mp-sdk.git
