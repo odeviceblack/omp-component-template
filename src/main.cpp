@@ -3,5 +3,5 @@
 // Entry point do componente
 COMPONENT_ENTRY_POINT()
 {
-    return new CComponent();
+    return new ComponentTemplate::CComponent();
 }

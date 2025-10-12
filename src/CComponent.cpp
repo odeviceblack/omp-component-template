@@ -2,6 +2,9 @@
 #include <Server/Components/Pawn/Impl/pawn_impl.hpp>
 #include "CComponent.hpp"
 
+namespace ComponentTemplate
+{
+
 StringView CComponent::componentName() const
 {
 	return "OMP Component Template";
@@ -12,7 +15,7 @@ SemanticVersion CComponent::componentVersion() const
 	return SemanticVersion(0, 1, 0, 1);
 }
 
-void CComponent::onLoad(ICore *core)
+void CComponent::onLoad(ICore* coreInstance)
 {
 	core->printLn(" ");
 	core->printLn("=================================");
@@ -21,10 +24,10 @@ void CComponent::onLoad(ICore *core)
 	core->printLn(" ");
 
 	setAmxLookups(core);
-	this->core = core;
+	core = coreInstance;
 }
 
-void CComponent::onInit(IComponentList *components)
+void CComponent::onInit(IComponentList* components)
 {
 	pawnComponent = components->queryComponent<IPawnComponent>();
 
@@ -46,7 +49,7 @@ void CComponent::onAmxLoad(IPawnScript& script)
 	pawn_natives::AmxLoad(script.GetAMX());
 }
 
-void CComponent::onFree(IComponent *component)
+void CComponent::onFree(IComponent* component)
 {
 	if(component == pawnComponent)
 	{
@@ -71,3 +74,5 @@ void CComponent::free()
 void CComponent::onReady() {}
 void CComponent::onAmxUnload(IPawnScript& script) {}
 void CComponent::reset() {}
+
+} // ComponentTemplate

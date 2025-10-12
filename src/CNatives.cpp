@@ -1,8 +1,8 @@
 #include <sdk.hpp>
 #include "CNatives.hpp"
 
-ICore*& core = CComponent::core;
-IPawnComponent*& pawnComponent = CComponent::pawnComponent;
+namespace ComponentTemplate
+{
 
 SCRIPT_API(GetSize, int(Impl::String const& name))
 {
@@ -19,3 +19,5 @@ SCRIPT_API(GetAbout, bool(Impl::String& about, int size))
 	about = Impl::String("omp component template", size);
 	return true;
 }
+
+} // ComponentTemplate
